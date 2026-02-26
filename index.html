@@ -1,0 +1,1188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0B0E14" />
+  <title>临冬城 · 北方陈邦</title>
+  <meta name="description" content="临冬城｜北方陈邦：以秩序、能源与数据铸就北境未来。" />
+
+  <style>
+    :root{
+      --bg:#0B0E14;
+      --bg2:#070A10;
+      --txt: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.62);
+      --faint: rgba(255,255,255,.10);
+      --line: rgba(255,255,255,.12);
+      --glass: rgba(255,255,255,.06);
+      --glass2: rgba(255,255,255,.10);
+      --accent1:#8AE3FF;
+      --accent2:#B5FFB8;
+      --accent3:#B68CFF;
+      --accent4:#FFB26A;
+
+      --shadow: 0 20px 60px rgba(0,0,0,.55);
+      --shadow2: 0 10px 30px rgba(0,0,0,.35);
+
+      --radius: 20px;
+      --radius2: 28px;
+
+      --max: 1180px;
+      --pad: clamp(18px, 4vw, 40px);
+
+      --h1: clamp(40px, 5vw, 72px);
+      --h2: clamp(26px, 3.2vw, 42px);
+      --h3: clamp(18px, 2vw, 22px);
+      --p:  clamp(15px, 1.35vw, 17px);
+
+      --ease: cubic-bezier(.2,.8,.2,1);
+    }
+
+    /* --- Base --- */
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "PingFang SC","Hiragino Sans GB","Microsoft YaHei", sans-serif;
+      color: var(--txt);
+      background: radial-gradient(1200px 800px at 20% -10%, rgba(138,227,255,.12), transparent 55%),
+                  radial-gradient(900px 700px at 70% 0%, rgba(182,140,255,.10), transparent 60%),
+                  linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+      overflow-x:hidden;
+    }
+
+    a{color:inherit; text-decoration:none}
+    button{font:inherit}
+    ::selection{background: rgba(138,227,255,.25)}
+
+    /* --- Ambient animated gradient background --- */
+    .bg-ambient{
+      position:fixed; inset:-40vmax;
+      pointer-events:none;
+      z-index:-2;
+      filter: blur(50px);
+      opacity:.9;
+      transform: translate3d(0,0,0);
+    }
+    .bg-ambient::before{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        radial-gradient(40vmax 30vmax at 30% 30%, rgba(138,227,255,.22), transparent 60%),
+        radial-gradient(35vmax 30vmax at 70% 25%, rgba(182,140,255,.20), transparent 60%),
+        radial-gradient(45vmax 35vmax at 60% 75%, rgba(181,255,184,.16), transparent 65%),
+        radial-gradient(30vmax 25vmax at 20% 80%, rgba(255,178,106,.12), transparent 62%);
+      animation: drift 16s var(--ease) infinite alternate;
+    }
+    @keyframes drift{
+      0%   { transform: translate3d(-2%, -1%, 0) scale(1.02) rotate(0deg); }
+      50%  { transform: translate3d(2%, 2%, 0) scale(1.05) rotate(2deg); }
+      100% { transform: translate3d(-1%, 3%, 0) scale(1.03) rotate(-1deg); }
+    }
+
+    /* --- Subtle grid + vignette --- */
+    .bg-grid{
+      position:fixed; inset:0;
+      pointer-events:none;
+      z-index:-1;
+      opacity:.45;
+      background:
+        radial-gradient(1200px 800px at 50% 0%, rgba(255,255,255,.08), transparent 60%),
+        radial-gradient(900px 700px at 50% 100%, rgba(0,0,0,.55), rgba(0,0,0,.9) 70%),
+        linear-gradient(to right, rgba(255,255,255,.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,.05) 1px, transparent 1px);
+      background-size: auto, auto, 84px 84px, 84px 84px;
+      mix-blend-mode: screen;
+    }
+
+    /* --- Layout --- */
+    .wrap{max-width: var(--max); margin:0 auto; padding: 0 var(--pad);}
+    .section{padding: clamp(72px, 10vw, 120px) 0;}
+    .tight{padding-top: clamp(56px, 7vw, 92px);}
+    .muted{color:var(--muted)}
+    .small{font-size: 13px; letter-spacing:.2px; color: rgba(255,255,255,.52)}
+    .pill{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      border-radius: 999px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-size: 13px;
+      letter-spacing:.3px;
+    }
+    .dot{
+      width:8px; height:8px; border-radius:999px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.9), rgba(255,255,255,.2));
+      box-shadow: 0 0 18px rgba(138,227,255,.5);
+    }
+
+    /* --- Header --- */
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(11,14,20,.55);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      height: 68px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight: 650;
+      letter-spacing:.6px;
+    }
+    .sigil{
+      width:28px; height:28px; border-radius: 10px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.85), rgba(255,255,255,.1)),
+        linear-gradient(135deg, rgba(138,227,255,.22), rgba(182,140,255,.18));
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 10px 30px rgba(0,0,0,.3);
+      position:relative;
+      overflow:hidden;
+    }
+    .sigil::after{
+      content:"";
+      position:absolute; inset:-40%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,.22), transparent);
+      transform: rotate(12deg) translateX(-40%);
+      animation: sheen 4.2s var(--ease) infinite;
+      opacity:.7;
+    }
+    @keyframes sheen{
+      0%{transform: rotate(12deg) translateX(-55%)}
+      45%{transform: rotate(12deg) translateX(20%)}
+      100%{transform: rotate(12deg) translateX(60%)}
+    }
+
+    .navlinks{
+      display:flex; gap: 22px;
+      align-items:center;
+      color: rgba(255,255,255,.70);
+      font-size: 13px;
+      letter-spacing:.35px;
+    }
+    .navlinks a{
+      padding: 10px 6px;
+      position:relative;
+      transition: color .25s var(--ease);
+    }
+    .navlinks a:hover{color: rgba(255,255,255,.92)}
+    .navlinks a::after{
+      content:"";
+      position:absolute; left:6px; right:6px; bottom:4px;
+      height:1px; background: linear-gradient(90deg, transparent, rgba(138,227,255,.8), transparent);
+      transform: scaleX(0);
+      transform-origin:center;
+      transition: transform .25s var(--ease);
+      opacity:.9;
+    }
+    .navlinks a:hover::after{transform: scaleX(1)}
+
+    .cta{
+      display:flex; align-items:center; gap:10px;
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.04);
+      color: rgba(255,255,255,.90);
+      letter-spacing:.2px;
+      font-size: 13px;
+      transition: transform .2s var(--ease), background .2s var(--ease), border-color .2s var(--ease);
+      cursor:pointer;
+      user-select:none;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.06);
+      border-color: rgba(255,255,255,.22);
+    }
+    .btn.primary{
+      border: 1px solid rgba(138,227,255,.35);
+      background: linear-gradient(135deg, rgba(138,227,255,.16), rgba(182,140,255,.12));
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    .btn.primary:hover{
+      border-color: rgba(138,227,255,.55);
+      background: linear-gradient(135deg, rgba(138,227,255,.22), rgba(182,140,255,.16));
+    }
+
+    .menu{
+      display:none;
+      width:42px; height:42px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.04);
+      align-items:center; justify-content:center;
+      cursor:pointer;
+    }
+    .menu span{
+      width:18px; height:2px; background: rgba(255,255,255,.8);
+      position:relative; display:block;
+    }
+    .menu span::before,.menu span::after{
+      content:"";
+      position:absolute; left:0; width:18px; height:2px; background: rgba(255,255,255,.8);
+      transition: transform .25s var(--ease), top .25s var(--ease), opacity .25s var(--ease);
+    }
+    .menu span::before{top:-6px}
+    .menu span::after{top:6px}
+    .menu.active span{background:transparent}
+    .menu.active span::before{top:0; transform: rotate(45deg)}
+    .menu.active span::after{top:0; transform: rotate(-45deg)}
+
+    /* --- Mobile drawer --- */
+    .drawer{
+      display:none;
+      position:fixed; inset:68px 0 auto 0;
+      background: rgba(11,14,20,.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,.10);
+      padding: 14px var(--pad) 18px;
+      z-index:49;
+    }
+    .drawer a{
+      display:block;
+      padding: 12px 0;
+      color: rgba(255,255,255,.76);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      font-size: 14px;
+      letter-spacing:.3px;
+    }
+    .drawer a:last-child{border-bottom:none}
+
+    /* --- Hero --- */
+    .hero{
+      padding-top: clamp(56px, 7vw, 86px);
+      padding-bottom: clamp(76px, 10vw, 120px);
+      position:relative;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: clamp(24px, 4vw, 56px);
+      align-items:center;
+    }
+    h1{
+      font-size: var(--h1);
+      line-height: 1.02;
+      margin: 18px 0 14px;
+      letter-spacing: -0.02em;
+    }
+    .lede{
+      font-size: clamp(16px, 1.6vw, 18px);
+      line-height: 1.7;
+      color: rgba(255,255,255,.70);
+      max-width: 52ch;
+      margin: 0 0 24px;
+    }
+
+    .hero-actions{display:flex; gap:12px; flex-wrap:wrap; margin-top: 14px}
+    .hint{
+      margin-top: 18px;
+      display:flex; gap:12px; align-items:center;
+      color: rgba(255,255,255,.55);
+      font-size: 13px;
+      letter-spacing:.25px;
+    }
+    .chev{
+      width: 28px; height: 28px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.14);
+      display:flex; align-items:center; justify-content:center;
+      background: rgba(255,255,255,.04);
+    }
+    .chev svg{opacity:.85}
+
+    /* --- Hero Visual (big image-like) --- */
+    .hero-visual{
+      position:relative;
+      border-radius: var(--radius2);
+      border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      min-height: clamp(360px, 42vw, 520px);
+      transform: translateZ(0);
+    }
+    .hero-visual::before{
+      content:"";
+      position:absolute; inset:-1px;
+      background:
+        radial-gradient(600px 420px at 20% 25%, rgba(138,227,255,.25), transparent 60%),
+        radial-gradient(600px 420px at 80% 25%, rgba(182,140,255,.18), transparent 55%),
+        radial-gradient(700px 500px at 55% 80%, rgba(181,255,184,.10), transparent 60%),
+        linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,.65));
+      opacity: .95;
+      pointer-events:none;
+    }
+    .hero-visual::after{
+      /* subtle noise */
+      content:"";
+      position:absolute; inset:0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+      opacity:.25;
+      pointer-events:none;
+    }
+    .visual-inner{
+      position:absolute; inset:0;
+      padding: 22px;
+      display:flex; flex-direction:column;
+      justify-content:space-between;
+      gap: 14px;
+    }
+    .visual-top{
+      display:flex; justify-content:space-between; align-items:flex-start; gap: 10px;
+    }
+    .tag{
+      display:inline-flex; align-items:center; gap:10px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.22);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      font-size: 12px;
+      letter-spacing:.35px;
+      color: rgba(255,255,255,.82);
+      box-shadow: var(--shadow2);
+    }
+    .pulse{
+      width:8px; height:8px; border-radius:999px;
+      background: var(--accent1);
+      box-shadow: 0 0 0 0 rgba(138,227,255,.55);
+      animation: pulse 1.6s var(--ease) infinite;
+    }
+    @keyframes pulse{
+      0%{box-shadow: 0 0 0 0 rgba(138,227,255,.45)}
+      70%{box-shadow: 0 0 0 16px rgba(138,227,255,0)}
+      100%{box-shadow: 0 0 0 0 rgba(138,227,255,0)}
+    }
+    .mini-panel{
+      width: 180px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.20);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 12px 12px 10px;
+      box-shadow: var(--shadow2);
+    }
+    .mini-title{font-size:12px; color: rgba(255,255,255,.72); letter-spacing:.28px}
+    .mini-metric{
+      margin-top:8px;
+      font-size: 22px;
+      letter-spacing: -0.02em;
+      display:flex; align-items:baseline; gap:8px;
+    }
+    .mini-metric span{font-size:12px; color: rgba(255,255,255,.55)}
+    .spark{
+      margin-top:10px;
+      height: 28px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, rgba(138,227,255,.0), rgba(138,227,255,.22), rgba(182,140,255,.18), rgba(181,255,184,.12), rgba(255,178,106,.0));
+      position:relative;
+      overflow:hidden;
+    }
+    .spark::after{
+      content:"";
+      position:absolute; inset:0;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,.25), transparent);
+      transform: translateX(-60%);
+      animation: sweep 2.8s var(--ease) infinite;
+      opacity:.8;
+    }
+    @keyframes sweep{
+      0%{transform: translateX(-65%)}
+      55%{transform: translateX(65%)}
+      100%{transform: translateX(65%)}
+    }
+
+    .visual-bottom{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .glass-card{
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.22);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 14px 14px 12px;
+      box-shadow: var(--shadow2);
+      min-height: 96px;
+    }
+    .glass-card .k{font-size: 12px; color: rgba(255,255,255,.66); letter-spacing:.3px}
+    .glass-card .v{margin-top: 8px; font-size: 18px; letter-spacing:-0.01em}
+    .glass-card .s{margin-top: 8px; font-size: 12px; color: rgba(255,255,255,.55); line-height:1.5}
+
+    /* --- Section headings --- */
+    .grid2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(18px, 3vw, 34px);
+      align-items:start;
+    }
+    h2{
+      font-size: var(--h2);
+      line-height: 1.1;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+    .sub{
+      margin: 0;
+      font-size: var(--p);
+      line-height: 1.75;
+      color: rgba(255,255,255,.68);
+      max-width: 62ch;
+    }
+
+    /* --- Feature cards --- */
+    .cards{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 26px;
+    }
+    .card{
+      position:relative;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.03);
+      padding: 18px 18px 16px;
+      overflow:hidden;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 18px 50px rgba(0,0,0,.25);
+      transition: transform .25s var(--ease), border-color .25s var(--ease), background .25s var(--ease);
+      min-height: 176px;
+    }
+    .card:hover{
+      transform: translateY(-3px);
+      border-color: rgba(138,227,255,.22);
+      background: rgba(255,255,255,.04);
+    }
+    .card::before{
+      content:"";
+      position:absolute; inset:-1px;
+      background:
+        radial-gradient(420px 320px at 10% 0%, rgba(138,227,255,.16), transparent 60%),
+        radial-gradient(420px 320px at 90% 10%, rgba(182,140,255,.12), transparent 62%);
+      opacity:.9;
+      pointer-events:none;
+      transform: translateZ(0);
+    }
+    .card .icon{
+      width: 44px; height: 44px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+      display:flex; align-items:center; justify-content:center;
+      box-shadow: 0 12px 28px rgba(0,0,0,.28);
+      position:relative;
+      z-index:1;
+    }
+    .card h3{
+      margin: 14px 0 8px;
+      font-size: var(--h3);
+      letter-spacing:-0.01em;
+      position:relative; z-index:1;
+    }
+    .card p{
+      margin:0;
+      color: rgba(255,255,255,.66);
+      font-size: 14px;
+      line-height: 1.65;
+      position:relative; z-index:1;
+    }
+
+    /* --- Big visual strip --- */
+    .strip{
+      margin-top: 30px;
+      border-radius: var(--radius2);
+      border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      overflow:hidden;
+      box-shadow: var(--shadow);
+      position:relative;
+    }
+    .strip::before{
+      content:"";
+      position:absolute; inset:-1px;
+      background:
+        radial-gradient(700px 420px at 20% 20%, rgba(138,227,255,.18), transparent 60%),
+        radial-gradient(700px 420px at 80% 20%, rgba(182,140,255,.14), transparent 60%),
+        radial-gradient(700px 520px at 50% 100%, rgba(0,0,0,.55), rgba(0,0,0,.85) 70%);
+      pointer-events:none;
+    }
+    .strip-inner{
+      position:relative;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 12px;
+      padding: clamp(18px, 3vw, 30px);
+      align-items:stretch;
+      min-height: 320px;
+    }
+    .strip-left{
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.22);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 18px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      overflow:hidden;
+      position:relative;
+    }
+    .strip-left .headline{
+      font-size: clamp(18px, 2vw, 22px);
+      letter-spacing: -0.01em;
+      color: rgba(255,255,255,.88);
+      margin: 0 0 8px;
+    }
+    .strip-left .desc{
+      margin: 0;
+      color: rgba(255,255,255,.64);
+      line-height: 1.7;
+      font-size: 14px;
+      max-width: 62ch;
+    }
+
+    .map{
+      margin-top: 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: radial-gradient(600px 260px at 50% 40%, rgba(138,227,255,.16), transparent 55%),
+                  linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+      position:relative;
+      overflow:hidden;
+      height: 160px;
+    }
+    .map svg{position:absolute; inset:0; width:100%; height:100%}
+    .map .glowline{
+      stroke: rgba(138,227,255,.55);
+      filter: drop-shadow(0 0 10px rgba(138,227,255,.45));
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-dasharray: 6 8;
+      animation: dash 2.6s linear infinite;
+    }
+    @keyframes dash{
+      to{stroke-dashoffset:-28}
+    }
+    .strip-right{
+      display:grid;
+      grid-template-rows: 1fr 1fr 1fr;
+      gap: 12px;
+    }
+    .stat{
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.22);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 16px;
+      box-shadow: var(--shadow2);
+      position:relative;
+      overflow:hidden;
+    }
+    .stat::before{
+      content:"";
+      position:absolute; inset:-1px;
+      background:
+        radial-gradient(260px 180px at 10% 10%, rgba(181,255,184,.12), transparent 60%),
+        radial-gradient(260px 180px at 90% 30%, rgba(182,140,255,.10), transparent 62%);
+      pointer-events:none;
+      opacity:.85;
+    }
+    .stat .label{font-size:12px; color: rgba(255,255,255,.62); letter-spacing:.3px; position:relative}
+    .stat .value{margin-top: 10px; font-size: 22px; letter-spacing:-0.02em; position:relative}
+    .stat .note{margin-top: 6px; font-size:12px; color: rgba(255,255,255,.55); line-height:1.5; position:relative}
+
+    /* --- CTA panel --- */
+    .panel{
+      border-radius: var(--radius2);
+      border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .panel::before{
+      content:"";
+      position:absolute; inset:-1px;
+      background:
+        radial-gradient(700px 420px at 30% 20%, rgba(138,227,255,.20), transparent 60%),
+        radial-gradient(700px 420px at 70% 30%, rgba(182,140,255,.14), transparent 62%),
+        linear-gradient(180deg, rgba(0,0,0,.0), rgba(0,0,0,.65));
+      pointer-events:none;
+    }
+    .panel-inner{
+      position:relative;
+      padding: clamp(18px, 3.4vw, 34px);
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 20px;
+      align-items:center;
+    }
+    .panel-inner h2{margin:0 0 10px}
+    .panel-inner p{margin:0; color: rgba(255,255,255,.68); line-height:1.75}
+    .form{
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.22);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 16px;
+      box-shadow: var(--shadow2);
+    }
+    .field{
+      display:flex; gap: 10px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      padding: 12px 12px;
+      align-items:center;
+    }
+    input{
+      flex:1;
+      background: transparent;
+      border:none;
+      outline:none;
+      color: rgba(255,255,255,.92);
+      font-size: 14px;
+      letter-spacing:.2px;
+    }
+    input::placeholder{color: rgba(255,255,255,.45)}
+    .form .fine{margin-top: 10px; font-size: 12px; color: rgba(255,255,255,.52); line-height:1.5}
+
+    /* --- Footer --- */
+    footer{
+      padding: 26px 0 34px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      background: rgba(0,0,0,.10);
+    }
+    .foot{
+      display:flex; justify-content:space-between; align-items:flex-start; gap: 18px;
+      flex-wrap:wrap;
+    }
+    .foot .links{display:flex; gap: 18px; color: rgba(255,255,255,.62); font-size: 13px}
+    .foot .links a:hover{color: rgba(255,255,255,.88)}
+    .divider{height:1px; background: rgba(255,255,255,.08); margin: 16px 0}
+
+    /* --- Scroll reveal animation --- */
+    .reveal{
+      opacity:0;
+      transform: translateY(16px);
+      filter: blur(8px);
+      transition: opacity .7s var(--ease), transform .7s var(--ease), filter .7s var(--ease);
+      will-change: opacity, transform, filter;
+    }
+    .reveal.in{
+      opacity:1;
+      transform: translateY(0);
+      filter: blur(0px);
+    }
+
+    /* --- Parallax-like slight movement based on scroll (JS) --- */
+    .parallax{
+      transform: translate3d(0,0,0);
+      will-change: transform;
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns: 1fr; }
+      .hero-visual{min-height: 420px}
+      .grid2{grid-template-columns: 1fr}
+      .cards{grid-template-columns: 1fr; }
+      .strip-inner{grid-template-columns: 1fr}
+      .panel-inner{grid-template-columns: 1fr}
+      .navlinks{display:none}
+      .menu{display:flex}
+      .drawer{display:none}
+    }
+
+    /* --- Reduced motion --- */
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      .bg-ambient::before{animation:none}
+      .pulse{animation:none}
+      .spark::after{animation:none}
+      .reveal{transition:none; opacity:1; transform:none; filter:none}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg-ambient" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="临冬城">
+        <span class="sigil" aria-hidden="true"></span>
+        <span>临冬城</span>
+        <span class="small" style="margin-left:4px; opacity:.75;">北方陈邦</span>
+      </a>
+
+      <nav class="navlinks" aria-label="主导航">
+        <a href="#vision">愿景</a>
+        <a href="#capabilities">能力</a>
+        <a href="#infrastructure">体系</a>
+        <a href="#join">加入</a>
+      </nav>
+
+      <div class="cta">
+        <a class="btn" href="#join">获取白皮书</a>
+        <a class="btn primary" href="#contact">合作洽谈</a>
+        <button class="menu" id="menuBtn" aria-label="打开菜单" aria-expanded="false">
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="drawer" id="drawer" aria-label="移动端菜单">
+      <a href="#vision">愿景</a>
+      <a href="#capabilities">能力</a>
+      <a href="#infrastructure">体系</a>
+      <a href="#join">加入</a>
+      <a href="#contact">合作洽谈</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="wrap hero">
+      <div class="hero-grid">
+        <div>
+          <div class="pill reveal">
+            <span class="dot" aria-hidden="true"></span>
+            <span>临冬城 · 北方陈邦｜秩序 · 能源 · 数据</span>
+          </div>
+
+          <h1 class="reveal" style="transition-delay:.05s">
+            以科技与秩序<br/>铸就北境未来
+          </h1>
+
+          <p class="lede reveal" style="transition-delay:.1s">
+            临冬城将基础设施、能源调度与安全计算融为一体，以极简而强大的系统能力，
+            让每一次决策更清晰、每一份资源更高效、每一段边疆更可控。
+          </p>
+
+          <div class="hero-actions reveal" style="transition-delay:.15s">
+            <a class="btn primary" href="#vision">探索临冬城体系</a>
+            <a class="btn" href="#capabilities">查看核心能力</a>
+          </div>
+
+          <div class="hint reveal" style="transition-delay:.2s">
+            <span class="chev" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M6 9l6 6 6-6" stroke="rgba(255,255,255,.75)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span>向下滚动 · 体验电影级滚动动效</span>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal parallax" style="transition-delay:.08s" id="heroVisual">
+          <div class="visual-inner">
+            <div class="visual-top">
+              <div class="tag">
+                <span class="pulse" aria-hidden="true"></span>
+                <span>北境实时态势 · Online</span>
+              </div>
+
+              <div class="mini-panel">
+                <div class="mini-title">能源调度效率</div>
+                <div class="mini-metric">98.6<span>%</span></div>
+                <div class="spark" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <div class="visual-bottom">
+              <div class="glass-card">
+                <div class="k">安全计算</div>
+                <div class="v">零信任 · 边界自治</div>
+                <div class="s">将权限、身份与策略固化为可验证的规则。</div>
+              </div>
+              <div class="glass-card">
+                <div class="k">数据主权</div>
+                <div class="v">可审计 · 可追溯</div>
+                <div class="s">从采集到决策，全链路可回放。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISION -->
+    <section id="vision" class="section">
+      <div class="wrap">
+        <div class="grid2">
+          <div class="reveal">
+            <h2>一座城邦的系统级进化</h2>
+            <p class="sub">
+              不是堆叠功能，而是重构秩序。临冬城以统一的“北境操作体系”连接能源、交通、安防与治理，
+              像一台精密机器——冷静、可靠、可扩展。
+            </p>
+          </div>
+          <div class="reveal" style="transition-delay:.05s">
+            <p class="sub">
+              我们相信真正的高端并非繁复，而是把复杂隐藏在优雅之下：
+              极简界面、清晰信息层级、以数据驱动的决策闭环，让每一次响应都更快一步。
+            </p>
+          </div>
+        </div>
+
+        <div class="cards">
+          <div class="card reveal">
+            <div class="icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2v4" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M12 18v4" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M4.93 4.93l2.83 2.83" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M16.24 16.24l2.83 2.83" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M2 12h4" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M18 12h4" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M4.93 19.07l2.83-2.83" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M16.24 7.76l2.83-2.83" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="12" cy="12" r="3.2" stroke="rgba(138,227,255,.8)" stroke-width="2"/>
+              </svg>
+            </div>
+            <h3>态势中枢</h3>
+            <p>将城邦关键指标汇聚成一张“可操作的全景图”，让每一次判断都有证据。</p>
+          </div>
+
+          <div class="card reveal" style="transition-delay:.05s">
+            <div class="icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M4 7h16" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M4 12h16" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M4 17h16" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M7 7v10" stroke="rgba(138,227,255,.8)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M12 12v5" stroke="rgba(182,140,255,.75)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M17 7v7" stroke="rgba(181,255,184,.7)" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>能源调度</h3>
+            <p>从供给到消耗，实时计算最优路径，以更低波动保障更高稳定。</p>
+          </div>
+
+          <div class="card reveal" style="transition-delay:.1s">
+            <div class="icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3l8 4v6c0 5-3.5 8.5-8 8.5S4 18 4 13V7l8-4Z"
+                      stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M9.2 12.2l1.9 1.9 3.8-4.2"
+                      stroke="rgba(138,227,255,.85)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>安全计算</h3>
+            <p>以零信任为底座，策略先行。边界自治、权限最小化、审计可回放。</p>
+          </div>
+        </div>
+
+        <div class="strip reveal">
+          <div class="strip-inner">
+            <div class="strip-left">
+              <div>
+                <p class="headline">北境链路：从边疆到中枢的可视化闭环</p>
+                <p class="desc">
+                  以“链路”统一交通、能源、安防与治理流程。任何事件都能被定位、追踪、复盘，
+                  并在需要时快速扩容为跨区域协同。
+                </p>
+                <div class="map" aria-hidden="true">
+                  <svg viewBox="0 0 1000 300" preserveAspectRatio="none">
+                    <path d="M60 220 C 160 120, 260 160, 360 110 C 470 55, 590 130, 710 80 C 820 40, 900 110, 960 60"
+                          class="glowline"/>
+                    <circle cx="60" cy="220" r="5" fill="rgba(255,255,255,.85)"/>
+                    <circle cx="360" cy="110" r="5" fill="rgba(255,255,255,.85)"/>
+                    <circle cx="710" cy="80" r="5" fill="rgba(255,255,255,.85)"/>
+                    <circle cx="960" cy="60" r="5" fill="rgba(255,255,255,.85)"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="small">* 示意图：链路化调度与审计轨迹（非真实地图）</div>
+            </div>
+
+            <div class="strip-right">
+              <div class="stat">
+                <div class="label">跨域协同延迟</div>
+                <div class="value">&lt; 120ms</div>
+                <div class="note">统一策略下的快速联动与一致性执行。</div>
+              </div>
+              <div class="stat">
+                <div class="label">事件闭环完成率</div>
+                <div class="value">99.2%</div>
+                <div class="note">从触发、处置到复盘，全流程可追溯。</div>
+              </div>
+              <div class="stat">
+                <div class="label">关键系统可用性</div>
+                <div class="value">99.95%</div>
+                <div class="note">高可用架构与弹性容灾策略支撑。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CAPABILITIES -->
+    <section id="capabilities" class="section tight">
+      <div class="wrap">
+        <div class="grid2">
+          <div class="reveal">
+            <h2>核心能力，少而强</h2>
+            <p class="sub">
+              以系统化模块替代碎片化工具：每一项能力都被精炼为可复用、可审计、可扩展的标准组件。
+            </p>
+          </div>
+          <div class="reveal" style="transition-delay:.05s">
+            <p class="sub">
+              从“看见”到“行动”，临冬城提供统一的控制面：
+              信息层级清晰、交互极简、响应迅速，像你习惯的高端产品一样自然。
+            </p>
+          </div>
+        </div>
+
+        <div class="cards">
+          <div class="card reveal">
+            <div class="icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M4 19V5" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M4 19h16" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M7 15l3-3 3 2 5-6" stroke="rgba(138,227,255,.85)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>决策仪表盘</h3>
+            <p>关键指标“少而准”，自动聚合高价值信号，降低噪音与误判。</p>
+          </div>
+
+          <div class="card reveal" style="transition-delay:.05s">
+            <div class="icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2a7 7 0 0 1 7 7c0 2.5-1.2 4.5-3 6l-1 6H9l-1-6c-1.8-1.5-3-3.5-3-6a7 7 0 0 1 7-7Z"
+                      stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M9.2 12.2h5.6" stroke="rgba(181,255,184,.75)" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>智能调度</h3>
+            <p>将资源、时间与风险纳入同一函数，输出可解释的最优行动序列。</p>
+          </div>
+
+          <div class="card reveal" style="transition-delay:.1s">
+            <div class="icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M6 7h12M6 12h12M6 17h12" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M8 7v10" stroke="rgba(182,140,255,.8)" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>流程编排</h3>
+            <p>把治理流程固化为可维护的链路，统一执行、统一审计、统一回放。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFRASTRUCTURE -->
+    <section id="infrastructure" class="section tight">
+      <div class="wrap">
+        <div class="grid2">
+          <div class="reveal">
+            <h2>基础设施，隐于无形</h2>
+            <p class="sub">
+              看起来克制，背后强大。分层架构与弹性伸缩支撑大规模并发访问，
+              在关键时刻保持稳定与一致性。
+            </p>
+          </div>
+          <div class="reveal" style="transition-delay:.05s">
+            <p class="sub">
+              从边缘节点到中心计算，从冷数据到热路径，全部纳入统一的治理与安全框架：
+              可控、可证明、可扩展。
+            </p>
+          </div>
+        </div>
+
+        <div class="cards">
+          <div class="card reveal">
+            <div class="icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3l9 5-9 5-9-5 9-5Z" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M3 8v8l9 5 9-5V8" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M12 13v8" stroke="rgba(138,227,255,.85)" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>弹性计算</h3>
+            <p>按需扩缩容，关键链路优先级保障，让高峰更从容。</p>
+          </div>
+
+          <div class="card reveal" style="transition-delay:.05s">
+            <div class="icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M4 6h16v12H4z" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M7 9h10M7 12h6" stroke="rgba(181,255,184,.75)" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>可观测性</h3>
+            <p>指标、日志、链路追踪一体化，定位问题像翻开一页报告。</p>
+          </div>
+
+          <div class="card reveal" style="transition-delay:.1s">
+            <div class="icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2v6" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M12 16v6" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M4 12h6" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M14 12h6" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="12" cy="12" r="3.5" stroke="rgba(182,140,255,.8)" stroke-width="2"/>
+              </svg>
+            </div>
+            <h3>策略中枢</h3>
+            <p>身份、权限、策略统一编排，边界清晰，执行一致。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOIN / CTA -->
+    <section id="join" class="section">
+      <div class="wrap panel reveal">
+        <div class="panel-inner">
+          <div>
+            <div class="pill" style="margin-bottom:14px">
+              <span class="dot" aria-hidden="true"></span>
+              <span>临冬城 · 城邦合作计划</span>
+            </div>
+            <h2>把北境的确定性，带到你的体系里</h2>
+            <p>
+              想要把临冬城的“态势中枢 / 能源调度 / 安全计算”接入现有系统？
+              获取白皮书与演示方案，我们将为你提供可落地的架构建议与迁移路线。
+            </p>
+          </div>
+
+          <div id="contact" class="form">
+            <div class="field">
+              <input id="email" type="email" placeholder="输入邮箱，获取白皮书（演示）" autocomplete="email" />
+              <button class="btn primary" id="sendBtn" type="button">发送</button>
+            </div>
+            <div class="fine">
+              我们不会存储你的邮箱。本页面为视觉演示版：点击“发送”只会弹出模拟提示。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <div class="foot">
+          <div>
+            <div class="brand" style="margin-bottom:8px;">
+              <span class="sigil" aria-hidden="true"></span>
+              <span>临冬城</span>
+              <span class="small" style="margin-left:4px; opacity:.75;">北方陈邦</span>
+            </div>
+            <div class="small">© <span id="year"></span> 临冬城 · System for the North</div>
+          </div>
+          <div class="links">
+            <a href="#vision">愿景</a>
+            <a href="#capabilities">能力</a>
+            <a href="#infrastructure">体系</a>
+            <a href="#top">回到顶部</a>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="small">
+          视觉风格参考：极简科技产品官网（深色背景 / 留白 / 大图视觉区 / 动态渐变 / 滚动动画）。
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // --- Mobile menu ---
+    const menuBtn = document.getElementById('menuBtn');
+    const drawer = document.getElementById('drawer');
+    const toggleDrawer = () => {
+      const active = menuBtn.classList.toggle('active');
+      menuBtn.setAttribute('aria-expanded', String(active));
+      drawer.style.display = active ? 'block' : 'none';
+    };
+    menuBtn.addEventListener('click', toggleDrawer);
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      menuBtn.classList.remove('active');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      drawer.style.display = 'none';
+    }));
+
+    // --- Scroll reveal ---
+    const els = Array.from(document.querySelectorAll('.reveal'));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('in');
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -10% 0px' });
+    els.forEach(el => io.observe(el));
+
+    // --- Subtle parallax for hero visual ---
+    const hv = document.getElementById('heroVisual');
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+    const onScroll = () => {
+      if (!hv || prefersReduced) return;
+      const rect = hv.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      const center = rect.top + rect.height / 2;
+      const delta = (center - vh / 2) / (vh / 2); // -1..1
+      const y = clamp(delta * 18, -18, 18);
+      hv.style.transform = `translate3d(0, ${y}px, 0)`;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    onScroll();
+
+    // --- CTA mock submit ---
+    document.getElementById('sendBtn').addEventListener('click', () => {
+      const v = (document.getElementById('email').value || '').trim();
+      const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+      alert(ok ? '已发送（演示）\n我们会把白皮书与演示方案发到你的邮箱。' : '请输入有效邮箱（演示）');
+    });
+
+    // --- Footer year ---
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // --- Smooth anchor offset for sticky header ---
+    // (Avoid hiding section title under header)
+    const headerH = 68;
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (ev) => {
+        const id = a.getAttribute('href');
+        if (!id || id === '#') return;
+        const target = document.querySelector(id);
+        if (!target) return;
+        ev.preventDefault();
+        const top = target.getBoundingClientRect().top + window.pageYOffset - headerH - 10;
+        window.scrollTo({ top, behavior: prefersReduced ? 'auto' : 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
